@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Countdown</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    // Inject RemainingSeconds safely as integer
+    let remaining = {{.RemainingSeconds}};
+
+    function updateCountdown() {
+        if (remaining <= 0) {
+            document.getElementById("label").innerText = "{{.Label}}: 00:00:00";
+            return;
+        }
+        let h = Math.floor(remaining / 3600);
+        let m = Math.floor((remaining % 3600) / 60);
+        let s = remaining % 60;
+        document.getElementById("label").innerText = "{{.Label}}: " +
+            String(h).padStart(2,'0') + ":" +
+            String(m).padStart(2,'0') + ":" +
+            String(s).padStart(2,'0');
+        remaining--;
+    }
+
+    setInterval(updateCountdown, 1000);
+</script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="bg-white p-8 rounded shadow-md w-96 text-center border-2 border-black">
+        <h2 id="label" class="text-2xl font-bold mb-6 text-gray-800">{{.Label}}: {{.Remaining}}</h2>
+        <a href="/" 
+           class="inline-block bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition">
+           Back
+        </a>
+    </div>
+</body>
+</html>
